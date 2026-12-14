@@ -1,0 +1,32 @@
+{
+  "url": "https://cdn.example.com/badge_3e4f5a6b7c.png",
+  "alternativeText": null,
+  "caption": null,
+  "width": 300,
+  "height": 200,
+  "size": 40,
+  "mime": "image/png",
+  "formats": {
+    "large": {
+      "url": "https://cdn.example.com/large_badge_3e4f5a6b7c.png",
+      "width": 250,
+      "height": 167,
+      "size": 30,
+      "mime": "image/png"
+    },
+    "medium": {
+      "url": "https://cdn.example.com/medium_badge_3e4f5a6b7c.png",
+      "width": 260,
+      "height": 173,
+      "size": 50,
+      "mime": "image/png"
+    },
+    "small": {
+      "url": "https://cdn.example.com/small_badge_3e4f5a6b7c.png",
+      "width": 255,
+      "height": 170,
+      "size": 45,
+      "mime": "image/png"
+    }
+  }
+}

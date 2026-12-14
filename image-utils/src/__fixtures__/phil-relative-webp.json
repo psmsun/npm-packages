@@ -1,0 +1,59 @@
+{
+  "documentId": "zbinv4psjtau9qvaz8xq0le7",
+  "url": "/uploads/Header_b8e849e14e.webp",
+  "alternativeText": null,
+  "caption": null,
+  "width": 1440,
+  "height": 1024,
+  "mime": "image/webp",
+  "formats": {
+    "large": {
+      "ext": ".webp",
+      "url": "/uploads/large_Header_b8e849e14e.webp",
+      "hash": "large_Header_b8e849e14e",
+      "mime": "image/webp",
+      "name": "large_Header.webp",
+      "path": null,
+      "size": 27.8,
+      "width": 1000,
+      "height": 711,
+      "sizeInBytes": 27800
+    },
+    "small": {
+      "ext": ".webp",
+      "url": "/uploads/small_Header_b8e849e14e.webp",
+      "hash": "small_Header_b8e849e14e",
+      "mime": "image/webp",
+      "name": "small_Header.webp",
+      "path": null,
+      "size": 11.17,
+      "width": 500,
+      "height": 356,
+      "sizeInBytes": 11170
+    },
+    "medium": {
+      "ext": ".webp",
+      "url": "/uploads/medium_Header_b8e849e14e.webp",
+      "hash": "medium_Header_b8e849e14e",
+      "mime": "image/webp",
+      "name": "medium_Header.webp",
+      "path": null,
+      "size": 19.04,
+      "width": 750,
+      "height": 533,
+      "sizeInBytes": 19044
+    },
+    "thumbnail": {
+      "ext": ".webp",
+      "url": "/uploads/thumbnail_Header_b8e849e14e.webp",
+      "hash": "thumbnail_Header_b8e849e14e",
+      "mime": "image/webp",
+      "name": "thumbnail_Header.webp",
+      "path": null,
+      "size": 3.57,
+      "width": 219,
+      "height": 156,
+      "sizeInBytes": 3566
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "url": "https://cdn.example.com/stage_9f8e7d6c5b.jpg",
+  "alternativeText": null,
+  "caption": null,
+  "width": 1600,
+  "height": 900,
+  "size": 210,
+  "mime": "image/jpeg",
+  "formats": {
+    "large": {
+      "url": "https://cdn.example.com/large_stage_9f8e7d6c5b.jpg",
+      "width": 1000,
+      "height": 563,
+      "size": 82,
+      "mime": "image/jpeg"
+    },
+    "medium": {
+      "url": "https://cdn.example.com/medium_stage_9f8e7d6c5b.jpg",
+      "width": 750,
+      "height": 422,
+      "size": 51,
+      "mime": "image/jpeg"
+    },
+    "tablet": {
+      "url": "https://cdn.example.com/tablet_stage_9f8e7d6c5b.jpg",
+      "width": 750,
+      "height": 422,
+      "size": 47,
+      "mime": "image/jpeg"
+    },
+    "small": {
+      "url": "https://cdn.example.com/small_stage_9f8e7d6c5b.jpg",
+      "width": 500,
+      "height": 281,
+      "size": 24,
+      "mime": "image/jpeg"
+    },
+    "thumbnail": {
+      "url": "https://cdn.example.com/thumbnail_stage_9f8e7d6c5b.jpg",
+      "width": 245,
+      "height": 138,
+      "size": 5,
+      "mime": "image/jpeg"
+    }
+  }
+}

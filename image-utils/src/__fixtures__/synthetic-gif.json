@@ -1,0 +1,39 @@
+{
+  "url": "https://cdn.example.com/loader_5d1e2f3a4b.gif",
+  "alternativeText": null,
+  "caption": null,
+  "width": 1200,
+  "height": 800,
+  "size": 412.5,
+  "mime": "image/gif",
+  "formats": {
+    "large": {
+      "url": "https://cdn.example.com/large_loader_5d1e2f3a4b.gif",
+      "width": 1000,
+      "height": 667,
+      "size": 301.2,
+      "mime": "image/gif"
+    },
+    "medium": {
+      "url": "https://cdn.example.com/medium_loader_5d1e2f3a4b.gif",
+      "width": 750,
+      "height": 500,
+      "size": 180.4,
+      "mime": "image/gif"
+    },
+    "small": {
+      "url": "https://cdn.example.com/small_loader_5d1e2f3a4b.gif",
+      "width": 500,
+      "height": 333,
+      "size": 90.1,
+      "mime": "image/gif"
+    },
+    "thumbnail": {
+      "url": "https://cdn.example.com/thumbnail_loader_5d1e2f3a4b.gif",
+      "width": 234,
+      "height": 156,
+      "size": 22.7,
+      "mime": "image/gif"
+    }
+  }
+}

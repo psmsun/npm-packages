@@ -1,0 +1,52 @@
+{
+  "url": "https://cdn.itegroupnews.com/photo_2023_12_06_14_48_31_5184322853_a0304260e9.webp",
+  "width": 960,
+  "height": 1280,
+  "mime": "image/webp",
+  "formats": {
+    "large": {
+      "ext": ".webp",
+      "url": "https://cdn.itegroupnews.com/large_photo_2023_12_06_14_48_31_5184322853_a0304260e9.webp",
+      "hash": "large_photo_2023_12_06_14_48_31_5184322853_a0304260e9",
+      "mime": "image/webp",
+      "name": "large_photo_2023_12_06_14_48_31_5184322853.webp",
+      "path": null,
+      "size": 69.62,
+      "width": 750,
+      "height": 1000
+    },
+    "small": {
+      "ext": ".webp",
+      "url": "https://cdn.itegroupnews.com/small_photo_2023_12_06_14_48_31_5184322853_a0304260e9.webp",
+      "hash": "small_photo_2023_12_06_14_48_31_5184322853_a0304260e9",
+      "mime": "image/webp",
+      "name": "small_photo_2023_12_06_14_48_31_5184322853.webp",
+      "path": null,
+      "size": 27.78,
+      "width": 375,
+      "height": 500
+    },
+    "medium": {
+      "ext": ".webp",
+      "url": "https://cdn.itegroupnews.com/medium_photo_2023_12_06_14_48_31_5184322853_a0304260e9.webp",
+      "hash": "medium_photo_2023_12_06_14_48_31_5184322853_a0304260e9",
+      "mime": "image/webp",
+      "name": "medium_photo_2023_12_06_14_48_31_5184322853.webp",
+      "path": null,
+      "size": 49.57,
+      "width": 562,
+      "height": 750
+    },
+    "thumbnail": {
+      "ext": ".webp",
+      "url": "https://cdn.itegroupnews.com/thumbnail_photo_2023_12_06_14_48_31_5184322853_a0304260e9.webp",
+      "hash": "thumbnail_photo_2023_12_06_14_48_31_5184322853_a0304260e9",
+      "mime": "image/webp",
+      "name": "thumbnail_photo_2023_12_06_14_48_31_5184322853.webp",
+      "path": null,
+      "size": 4.71,
+      "width": 117,
+      "height": 156
+    }
+  }
+}

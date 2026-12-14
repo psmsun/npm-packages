@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": "632",
+    "attributes": {
+      "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/desert-rock-assets/o/Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe.jpg",
+      "alternativeText": "Silhouette of a hiker on rocky terrain at sunset, Desert Rock, Hejaz Mountains",
+      "caption": "",
+      "width": 1905,
+      "height": 1064,
+      "mime": "image/jpeg",
+      "size": 81.58,
+      "formats": {
+        "large": {
+          "name": "large_Screenshot 2025-03-20 at 10.52.10 PM.jpg",
+          "hash": "large_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "path": null,
+          "width": 1000,
+          "height": 559,
+          "size": 32.33,
+          "sizeInBytes": 32331,
+          "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/desert-rock-assets/o/large_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe.jpg"
+        },
+        "thumbnail": {
+          "name": "thumbnail_Screenshot 2025-03-20 at 10.52.10 PM.jpg",
+          "hash": "thumbnail_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "path": null,
+          "width": 245,
+          "height": 137,
+          "size": 4.21,
+          "sizeInBytes": 4212,
+          "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/desert-rock-assets/o/thumbnail_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe.jpg"
+        },
+        "medium": {
+          "name": "medium_Screenshot 2025-03-20 at 10.52.10 PM.jpg",
+          "hash": "medium_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "path": null,
+          "width": 750,
+          "height": 419,
+          "size": 21.42,
+          "sizeInBytes": 21423,
+          "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/desert-rock-assets/o/medium_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe.jpg"
+        },
+        "small": {
+          "name": "small_Screenshot 2025-03-20 at 10.52.10 PM.jpg",
+          "hash": "small_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe",
+          "ext": ".jpg",
+          "mime": "image/jpeg",
+          "path": null,
+          "width": 500,
+          "height": 279,
+          "size": 11.83,
+          "sizeInBytes": 11829,
+          "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/desert-rock-assets/o/small_Screenshot_2025_03_20_at_10_52_10_PM_61d8fcbafe.jpg"
+        }
+      }
+    }
+  }
+}

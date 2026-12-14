@@ -1,0 +1,20 @@
+{
+  "url": "https://cdn.itegroupnews.com/banner_8398644d58_5f5003258e.webp",
+  "width": 450,
+  "height": 375,
+  "size": 8.78,
+  "mime": "image/webp",
+  "formats": {
+    "thumbnail": {
+      "ext": ".webp",
+      "url": "https://cdn.itegroupnews.com/thumbnail_banner_8398644d58_5f5003258e.webp",
+      "hash": "thumbnail_banner_8398644d58_5f5003258e",
+      "mime": "image/webp",
+      "name": "thumbnail_banner_8398644d58.webp",
+      "path": null,
+      "size": 3.85,
+      "width": 187,
+      "height": 156
+    }
+  }
+}

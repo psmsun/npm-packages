@@ -10,6 +10,7 @@ Monorepo for Prismetic's published npm packages. Managed with [npm workspaces](h
 | [`@prismetic/date-utils`](./date-utils) | Date and time formatting with moment's tokens, without moment, plus `Intl` for other locales |
 | [`@prismetic/form-utils`](./form-utils) | NeverBounce email gating for embedded ActiveCampaign forms — React 19 / Next 16 |
 | [`@prismetic/i18n-utils`](./i18n-utils) | Locale config, locale-aware paths and a React locale provider for sites with more than one locale — React 18+ / Next 16 |
+| [`@prismetic/image-utils`](./image-utils) | Responsive `src` / `srcSet` / `sizes` from Strapi's own resized copies, for statically exported Next.js sites with unoptimized images |
 | [`@prismetic/link-utils`](./link-utils) | CMS href normalisation — bare domains, external targets, static-file prefetch |
 | [`@prismetic/next-preview-core`](./next-preview-core) | Hybrid static/preview architecture for Next.js + Strapi — React Query provider and live-preview HOC — React 18+ / TanStack Query 5 |
 | [`@prismetic/seo-utils`](./seo-utils) | Next.js metadata, JSON-LD and sitemap noIndex helpers for Strapi-backed sites — React 19 / Next 16 |

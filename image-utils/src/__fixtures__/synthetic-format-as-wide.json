@@ -1,0 +1,39 @@
+{
+  "url": "https://cdn.example.com/banner_0a1b2c3d4e.jpg",
+  "alternativeText": null,
+  "caption": null,
+  "width": 1000,
+  "height": 563,
+  "size": 140,
+  "mime": "image/jpeg",
+  "formats": {
+    "large": {
+      "url": "https://cdn.example.com/large_banner_0a1b2c3d4e.jpg",
+      "width": 1000,
+      "height": 563,
+      "size": 95,
+      "mime": "image/jpeg"
+    },
+    "medium": {
+      "url": "https://cdn.example.com/medium_banner_0a1b2c3d4e.jpg",
+      "width": 750,
+      "height": 422,
+      "size": 60,
+      "mime": "image/jpeg"
+    },
+    "small": {
+      "url": "https://cdn.example.com/small_banner_0a1b2c3d4e.jpg",
+      "width": 500,
+      "height": 281,
+      "size": 28,
+      "mime": "image/jpeg"
+    },
+    "thumbnail": {
+      "url": "https://cdn.example.com/thumbnail_banner_0a1b2c3d4e.jpg",
+      "width": 245,
+      "height": 138,
+      "size": 6,
+      "mime": "image/jpeg"
+    }
+  }
+}

@@ -8,6 +8,7 @@
     "date-utils",
     "form-utils",
     "i18n-utils",
+    "image-utils",
     "link-utils",
     "next-preview-core",
     "seo-utils",

@@ -1,0 +1,59 @@
+{
+  "documentId": "mo96hb497zfy68rdif8yuztd",
+  "alternativeText": null,
+  "caption": null,
+  "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/amala-assets/o/Alternative_for_accomdation_6c36b56053.jpg",
+  "width": 7952,
+  "height": 5304,
+  "mime": "image/jpeg",
+  "formats": {
+    "thumbnail": {
+      "name": "thumbnail_Alternative for accomdation.jpg",
+      "hash": "thumbnail_Alternative_for_accomdation_6c36b56053",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "path": null,
+      "width": 234,
+      "height": 156,
+      "size": 9.3,
+      "sizeInBytes": 9304,
+      "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/amala-assets/o/thumbnail_Alternative_for_accomdation_6c36b56053.jpg"
+    },
+    "medium": {
+      "name": "medium_Alternative for accomdation.jpg",
+      "hash": "medium_Alternative_for_accomdation_6c36b56053",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "path": null,
+      "width": 750,
+      "height": 500,
+      "size": 67.5,
+      "sizeInBytes": 67496,
+      "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/amala-assets/o/medium_Alternative_for_accomdation_6c36b56053.jpg"
+    },
+    "large": {
+      "name": "large_Alternative for accomdation.jpg",
+      "hash": "large_Alternative_for_accomdation_6c36b56053",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "path": null,
+      "width": 1000,
+      "height": 667,
+      "size": 114.57,
+      "sizeInBytes": 114565,
+      "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/amala-assets/o/large_Alternative_for_accomdation_6c36b56053.jpg"
+    },
+    "small": {
+      "name": "small_Alternative for accomdation.jpg",
+      "hash": "small_Alternative_for_accomdation_6c36b56053",
+      "ext": ".jpg",
+      "mime": "image/jpeg",
+      "path": null,
+      "width": 500,
+      "height": 334,
+      "size": 33.51,
+      "sizeInBytes": 33509,
+      "url": "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axqkeco0itrs/b/amala-assets/o/small_Alternative_for_accomdation_6c36b56053.jpg"
+    }
+  }
+}

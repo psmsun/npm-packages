@@ -1,0 +1,39 @@
+{
+  "url": "https://cdn.example.com/hero image final_7c1d2e3f4a.jpg",
+  "alternativeText": null,
+  "caption": null,
+  "width": 1600,
+  "height": 1067,
+  "size": 300,
+  "mime": "image/jpeg",
+  "formats": {
+    "large": {
+      "url": "https://cdn.example.com/large_hero image final_7c1d2e3f4a.jpg",
+      "width": 1000,
+      "height": 667,
+      "size": 120,
+      "mime": "image/jpeg"
+    },
+    "medium": {
+      "url": "https://cdn.example.com/medium_hero image final_7c1d2e3f4a.jpg",
+      "width": 750,
+      "height": 500,
+      "size": 70,
+      "mime": "image/jpeg"
+    },
+    "small": {
+      "url": "https://cdn.example.com/small_hero image final_7c1d2e3f4a.jpg",
+      "width": 500,
+      "height": 333,
+      "size": 33,
+      "mime": "image/jpeg"
+    },
+    "thumbnail": {
+      "url": "https://cdn.example.com/thumbnail_hero image final_7c1d2e3f4a.jpg",
+      "width": 234,
+      "height": 156,
+      "size": 8,
+      "mime": "image/jpeg"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://regional-cdn.itegroupnews.com/Slajd1_9e3086d974.PNG",
+  "width": 720,
+  "height": 720,
+  "size": 96.32,
+  "mime": "image/png",
+  "formats": {
+    "small": {
+      "ext": ".PNG",
+      "url": "https://regional-cdn.itegroupnews.com/small_Slajd1_9e3086d974.PNG",
+      "hash": "small_Slajd1_9e3086d974",
+      "mime": "image/png",
+      "name": "small_Слайд1.PNG",
+      "path": null,
+      "size": 226.34,
+      "width": 500,
+      "height": 500
+    },
+    "thumbnail": {
+      "ext": ".PNG",
+      "url": "https://regional-cdn.itegroupnews.com/thumbnail_Slajd1_9e3086d974.PNG",
+      "hash": "thumbnail_Slajd1_9e3086d974",
+      "mime": "image/png",
+      "name": "thumbnail_Слайд1.PNG",
+      "path": null,
+      "size": 34.64,
+      "width": 156,
+      "height": 156
+    }
+  }
+}

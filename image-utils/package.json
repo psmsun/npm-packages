@@ -1,0 +1,48 @@
+{
+  "name": "@prismetic/image-utils",
+  "version": "0.1.0",
+  "description": "Responsive srcset/sizes from Strapi media copies for statically exported Next.js sites",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/psmsun/npm-packages.git",
+    "directory": "image-utils"
+  },
+  "homepage": "https://github.com/psmsun/npm-packages/tree/main/image-utils#readme",
+  "bugs": {
+    "url": "https://github.com/psmsun/npm-packages/issues"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "vitest run && tsc"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "image",
+    "srcset",
+    "responsive",
+    "strapi",
+    "nextjs",
+    "cms"
+  ],
+  "license": "MIT"
+}
