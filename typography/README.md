@@ -26,8 +26,8 @@ shadcn sites already have `tailwind-merge`.
 | Dependencies | none |
 | Next.js | not a peer dep, never imported |
 | `"use client"` | **not needed.** `Title` has no hooks or state and renders in server components |
-| Side effects | none at import; `"sideEffects": false` |
-| Tailwind | v4. Needs the `@source` line and the eight sizes defined by the site, see [Tailwind setup](#tailwind-setup) |
+| Side effects | none at import; `"sideEffects": ["*.css"]` |
+| Tailwind | v4 (tested 4.0.0 to 4.3.5). Needs the `styles.css` import and the eight sizes defined by the site, see [Tailwind setup](#tailwind-setup) |
 | Tested against | React 19 |
 
 ## Quick start
@@ -58,21 +58,28 @@ name only, so replacing it is one changed import line:
 
 ### 1. Let Tailwind see the class names
 
-Tailwind v4 does not scan `node_modules`. Add one `@source` line to the site's
-`globals.css`; the path is relative to that file:
+Tailwind v4 does not scan `node_modules`. Import the package's `styles.css` in
+the CSS file that imports Tailwind:
 
 ```css
-@source "../../node_modules/@prismetic/typography/dist"; /* src/app/globals.css */
-@source "../node_modules/@prismetic/typography/dist";    /* app/globals.css */
+@import "tailwindcss";
+@import "@prismetic/typography/styles.css";
 ```
+
+It holds one line, `@source "./dist";`, which Tailwind resolves relative to the
+package, so the same import works from `app/`, `styles/` or `src/app/globals.css`,
+with npm or pnpm.
+
+Import it from CSS, not from JS. An `import` in `layout.tsx` is compiled on its
+own, Tailwind never sees the `@source`, and nothing fails.
 
 Without it, `text-size-*` classes used only inside the package are never
 emitted, and tsc and the build stay green.
 
 ### 2. Define the eight sizes
 
-The package ships no CSS and no size values. `@source` only makes Tailwind see
-the class names; with no definition nothing is generated. Define all eight
+`styles.css` holds no styles and the package ships no size values. It only makes
+Tailwind see the class names; with no definition nothing is generated. Define all eight
 (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`) as utilities:
 
 ```css
@@ -318,6 +325,23 @@ There is no default export.
 - Plain words between two accents form one text node, so `renderToString` adds
   no `<!-- -->` separators inside them.
 
+## Upgrading to 0.1.2
+
+No change is needed: the `@source ".../node_modules/@prismetic/typography/dist"`
+line keeps working. To drop a path that depends on where the CSS file lives,
+replace it:
+
+```diff
+- @source "../node_modules/@prismetic/typography/dist";
++ @import "@prismetic/typography/styles.css";
+```
+
+On 0.1.1 that import fails the build with `"./styles.css" is not exported`, so
+upgrade the package first.
+
+`package.json` now declares `"sideEffects": ["*.css"]`: a bundler may drop an
+unused module, never the stylesheet.
+
 ## Upgrading to 0.1.1
 
 No code change is needed. What a site sees:
@@ -336,7 +360,7 @@ No code change is needed. What a site sees:
 ## Development
 
 ```bash
-npm test -w typography     # vitest — 139 tests, against the 0.1.0 pilot Title as an oracle
+npm test -w typography     # vitest — 142 tests, against the 0.1.0 pilot Title as an oracle
 npm run build -w typography
 ```
 
@@ -351,4 +375,5 @@ also pin the 17 requester cases, the 6 inside-`##` cases, the 13 kept-text
 cases, the behaviour notes, text-only array children, the tags, attributes and
 class merge, the null guard, one text node between accents, no React key
 warnings, every `"text-size-<size>"` as a full literal in the source and no
-`"use client"`.
+`"use client"`. `styles.test.ts` pins `styles.css` to `@source "./dist";` and
+checks it is exported, published and resolvable by package name.

@@ -1,6 +1,6 @@
 {
   "name": "@prismetic/typography",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Title heading with size-mapped tags and // and ## accent markers for CMS titles — React 18+ / Tailwind v4",
   "type": "module",
   "main": "dist/index.js",
@@ -9,12 +9,16 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./styles.css": "./styles.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "styles.css"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/psmsun/npm-packages.git",
