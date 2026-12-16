@@ -1,6 +1,6 @@
 {
   "name": "@prismetic/image-utils",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Responsive srcset/sizes from Strapi media copies for statically exported Next.js sites",
   "type": "module",
   "main": "dist/index.js",

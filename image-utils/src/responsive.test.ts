@@ -289,22 +289,62 @@ describe("getResponsiveImage GIF and SVG", () => {
 });
 
 describe("getResponsiveImage candidates", () => {
-  it("drops a copy as wide as the original, even a lighter one", () => {
-    expect(getResponsiveImage(asWide, { sizes: "100vw" })?.srcSet).toBe(
-      `${EX}thumbnail_banner_0a1b2c3d4e.jpg 245w, ` +
-        `${EX}small_banner_0a1b2c3d4e.jpg 500w, ` +
-        `${EX}medium_banner_0a1b2c3d4e.jpg 750w, ` +
-        `${EX}banner_0a1b2c3d4e.jpg 1000w`,
-    );
+  const AS_WIDE_BELOW =
+    `${EX}thumbnail_banner_0a1b2c3d4e.jpg 245w, ` +
+    `${EX}small_banner_0a1b2c3d4e.jpg 500w, ` +
+    `${EX}medium_banner_0a1b2c3d4e.jpg 750w, `;
+
+  it("puts a lighter copy as wide as the original in its place; src stays the original", () => {
+    expect(getResponsiveImage(asWide, { sizes: "100vw" })).toStrictEqual({
+      src: `${EX}banner_0a1b2c3d4e.jpg`,
+      srcSet: `${AS_WIDE_BELOW}${EX}large_banner_0a1b2c3d4e.jpg 1000w`,
+      sizes: "100vw",
+      width: 1000,
+      height: 563,
+    });
   });
 
-  it("keeps one of two copies of the same width: the first in formats order", () => {
+  it("keeps the original over a copy as wide that is not lighter", () => {
+    const withLarge = (size: number | null) => ({
+      ...asWide,
+      formats: { ...asWide.formats, large: { ...asWide.formats.large, size } },
+    });
+    for (const size of [140, 200]) {
+      expect(getResponsiveImage(withLarge(size), { sizes: "100vw" })?.srcSet).toBe(
+        `${AS_WIDE_BELOW}${EX}banner_0a1b2c3d4e.jpg 1000w`,
+      );
+    }
+  });
+
+  it("keeps the original over a copy as wide when either size is missing", () => {
+    const largeNoSize = {
+      ...asWide,
+      formats: { ...asWide.formats, large: { ...asWide.formats.large, size: null } },
+    };
+    for (const media of [{ ...asWide, size: null }, largeNoSize]) {
+      expect(getResponsiveImage(media, { sizes: "100vw" })?.srcSet).toBe(
+        `${AS_WIDE_BELOW}${EX}banner_0a1b2c3d4e.jpg 1000w`,
+      );
+    }
+  });
+
+  it("keeps the lighter of two copies of the same width", () => {
     expect(getResponsiveImage(equalWidths, { sizes: "100vw" })?.srcSet).toBe(
       `${EX}thumbnail_stage_9f8e7d6c5b.jpg 245w, ` +
         `${EX}small_stage_9f8e7d6c5b.jpg 500w, ` +
-        `${EX}medium_stage_9f8e7d6c5b.jpg 750w, ` +
+        `${EX}tablet_stage_9f8e7d6c5b.jpg 750w, ` +
         `${EX}large_stage_9f8e7d6c5b.jpg 1000w, ` +
         `${EX}stage_9f8e7d6c5b.jpg 1600w`,
+    );
+  });
+
+  it("keeps the first of two copies of the same width in formats order when a size is missing", () => {
+    const tabletNoSize = {
+      ...equalWidths,
+      formats: { ...equalWidths.formats, tablet: { ...equalWidths.formats.tablet, size: null } },
+    };
+    expect(getResponsiveImage(tabletNoSize, { sizes: "100vw" })?.srcSet).toContain(
+      `${EX}medium_stage_9f8e7d6c5b.jpg 750w`,
     );
   });
 
@@ -396,6 +436,99 @@ describe("getResponsiveImage candidates", () => {
       sizes: "100vw",
       width: 1600,
       height: 1067,
+    });
+  });
+});
+
+describe("getResponsiveImage maxWidth", () => {
+  // Synthetic: the real amala original with WebP copies as a Strapi plugin would add them.
+  const webp = (w: number, h: number, size: number) => ({
+    url: `${AM}webp_${w}_${AM_IMG.replace(".jpg", ".webp")}`,
+    width: w,
+    height: h,
+    size,
+    mime: "image/webp",
+  });
+  const amalaWebp = {
+    ...amala,
+    formats: {
+      ...amala.formats,
+      webp_2560: webp(2560, 1707, 420),
+      webp_1920: webp(1920, 1281, 260),
+      webp_1440: webp(1440, 960, 160),
+      webp_1000: webp(1000, 667, 85),
+      webp_750: webp(750, 500, 52),
+      webp_500: webp(500, 334, 26),
+    },
+  };
+  const W = (w: number) => `${AM}webp_${w}_${AM_IMG.replace(".jpg", ".webp")} ${w}w`;
+  const UP_TO_1920 = [`${AM}thumbnail_${AM_IMG} 234w`, W(500), W(750), W(1000), W(1440), W(1920)];
+
+  it("drops the original by default once a 2560w copy exists, and prefers lighter WebP copies", () => {
+    expect(getResponsiveImage(amalaWebp, { sizes: "100vw" })).toStrictEqual({
+      src: `${AM}${AM_IMG}`,
+      srcSet: [...UP_TO_1920, W(2560)].join(", "),
+      sizes: "100vw",
+      width: 7952,
+      height: 5304,
+    });
+  });
+
+  it("keeps every candidate with maxWidth Infinity", () => {
+    expect(getResponsiveImage(amalaWebp, { sizes: "100vw", maxWidth: Infinity })?.srcSet).toBe(
+      [...UP_TO_1920, W(2560), `${AM}${AM_IMG} 7952w`].join(", "),
+    );
+  });
+
+  it("keeps the narrowest candidate at least maxWidth wide and drops the wider ones", () => {
+    expect(getResponsiveImage(amalaWebp, { sizes: "100vw", maxWidth: 1920 })?.srcSet).toBe(
+      UP_TO_1920.join(", "),
+    );
+    expect(getResponsiveImage(amalaWebp, { sizes: "100vw", maxWidth: 1600 })?.srcSet).toBe(
+      UP_TO_1920.join(", "),
+    );
+    expect(getResponsiveImage(amalaWebp, { sizes: "100vw", maxWidth: 3000 })?.srcSet).toBe(
+      [...UP_TO_1920, W(2560), `${AM}${AM_IMG} 7952w`].join(", "),
+    );
+  });
+
+  it("falls back to 2560 for a maxWidth that is not a number above 0", () => {
+    const expected = [...UP_TO_1920, W(2560)].join(", ");
+    for (const maxWidth of [0, -1, Number.NaN, "1920" as unknown as number]) {
+      expect(getResponsiveImage(amalaWebp, { sizes: "100vw", maxWidth })?.srcSet).toBe(expected);
+    }
+  });
+
+  it("emits a single-copy srcSet when the cap leaves one copy", () => {
+    const wide = {
+      url: `${EX}wide_1a2b3c4d5e.jpg`,
+      width: 3000,
+      height: 2000,
+      size: 900,
+      mime: "image/jpeg",
+      formats: { webp_2560: { url: `${EX}webp_2560_wide_1a2b3c4d5e.webp`, width: 2560, height: 1707, size: 300 } },
+    };
+    expect(getResponsiveImage(wide, { sizes: "100vw" })).toStrictEqual({
+      src: `${EX}wide_1a2b3c4d5e.jpg`,
+      srcSet: `${EX}webp_2560_wide_1a2b3c4d5e.webp 2560w`,
+      sizes: "100vw",
+      width: 3000,
+      height: 2000,
+    });
+  });
+
+  it("emits a single-copy srcSet for a lighter copy as wide as a small original", () => {
+    const tiny = {
+      ...amalaTiny,
+      size: 20,
+      formats: { webp_104: { url: `${AM}webp_104_nature_dcc54ed23b.webp`, width: 104, height: 104, size: 4 } },
+    };
+    expect(getResponsiveImage(tiny, { sizes: "104px" })).toStrictEqual({
+      src: `${AM}nature_dcc54ed23b.png`,
+      srcSet: `${AM}webp_104_nature_dcc54ed23b.webp 104w`,
+      sizes: "104px",
+      width: 104,
+      height: 104,
     });
   });
 });

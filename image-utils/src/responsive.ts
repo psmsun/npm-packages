@@ -11,6 +11,11 @@ export interface ResponsiveImageOptions {
   sizes?: string;
   /** Replaces every URL, `src` included, when a `srcSet` is emitted. */
   urlBuilder?: UrlBuilder;
+  /**
+   * Candidates wider than the narrowest one at least this wide leave the
+   * `srcSet`. Default 2560; `Infinity` keeps every candidate.
+   */
+  maxWidth?: number;
 }
 
 /** The attributes an `<img>` needs. Absent keys are left off, never `undefined`. */
@@ -37,19 +42,33 @@ const isSize = (value: unknown): value is number =>
 // A GIF's resized copies can lose the animation; an SVG scales on its own.
 const NO_SRCSET_MIME = ["image/svg+xml", "image/gif"];
 
+const DEFAULT_MAX_WIDTH = 2560;
+
 // A size that was not selected never drops a candidate.
 const isHeavier = (candidate: Candidate, wider: Candidate): boolean =>
   isSize(candidate.size) && isSize(wider.size) && candidate.size >= wider.size;
 
+const isLighter = (a: Candidate, b: Candidate): boolean =>
+  isSize(a.size) && isSize(b.size) && a.size < b.size;
+
 // A srcset is split on whitespace, so a raw space would cut a URL in two.
 const encodeWhitespace = (url: string): string => url.replace(/\s/g, encodeURIComponent);
 
+const lighterFirst = (a: Candidate, b: Candidate): number =>
+  isSize(a.size) && isSize(b.size) ? a.size - b.size : 0;
+
 /**
- * The original first, then Strapi's copies from widest to narrowest. A copy is
- * kept only when it is narrower than the last one kept and, where both sizes
- * are known, lighter: a PNG copy can weigh more than its original.
+ * The original (or a lighter copy of its own width) first, then the copies
+ * from widest to narrowest. A copy is kept only when it is narrower than the
+ * last one kept and, where both sizes are known, lighter: a PNG copy can weigh
+ * more than its original. Then everything wider than the narrowest candidate
+ * at least `maxWidth` wide is dropped.
  */
-const pickCandidates = (media: StrapiMedia, width: number): Candidate[] => {
+const pickCandidates = (
+  media: StrapiMedia,
+  original: Candidate,
+  maxWidth: number,
+): Candidate[] => {
   const formats: Record<string, StrapiMediaFormat | null | undefined> = media.formats ?? {};
 
   const copies = Object.values(formats)
@@ -58,9 +77,10 @@ const pickCandidates = (media: StrapiMedia, width: number): Candidate[] => {
         ? [{ url: format.url, width: format.width, size: format.size }]
         : [],
     )
-    .sort((a, b) => b.width - a.width);
+    .sort((a, b) => b.width - a.width || lighterFirst(a, b));
 
-  const kept: Candidate[] = [{ url: media.url, width, size: media.size }];
+  const ownWidth = copies.find((copy) => copy.width === original.width);
+  const kept: Candidate[] = [ownWidth && isLighter(ownWidth, original) ? ownWidth : original];
 
   for (const copy of copies) {
     const last = kept[kept.length - 1];
@@ -68,7 +88,10 @@ const pickCandidates = (media: StrapiMedia, width: number): Candidate[] => {
     kept.push(copy);
   }
 
-  return kept;
+  let cap = 0;
+  for (let i = 0; i < kept.length; i++) if (kept[i].width >= maxWidth) cap = i;
+
+  return kept.slice(cap);
 };
 
 /**
@@ -104,11 +127,17 @@ export function getResponsiveImage(
     return plain;
   }
 
-  const { sizes, urlBuilder } = options ?? {};
+  const { sizes, urlBuilder, maxWidth } = options ?? {};
   if (typeof sizes !== "string" || sizes.trim() === "") return plain;
 
-  const kept = pickCandidates(media, width);
-  if (kept.length < 2) return plain;
+  const original: Candidate = { url: media.url, width, size: media.size };
+  const kept = pickCandidates(
+    media,
+    original,
+    typeof maxWidth === "number" && maxWidth > 0 ? maxWidth : DEFAULT_MAX_WIDTH,
+  );
+  // The original alone is no choice; a single lighter copy still beats `src`.
+  if (kept.length === 1 && kept[0] === original) return plain;
 
   const urlFor = (candidate: Candidate): string =>
     urlBuilder ? urlBuilder(media.url, candidate.width, media) : candidate.url;

@@ -161,10 +161,26 @@ A plain `<img>` loads eagerly by default, so `loading="lazy"` keeps next/image's
 default. With `size-auto`, an image with a `srcSet` renders at its `sizes`
 width, so write `sizes` as the width the image really takes.
 
+**`sizes` for `object-fit: cover`.** A cropped image is drawn wider than its box
+when it is wider than the box's shape, so a `sizes` of the box width alone picks
+a copy too small. The desertrock pilot measured copies drawn at 1.1–2.25× their
+width. Multiply the box width by `max(1, imageAspect / boxAspect)`.
+
+**Keep `formats` out of client components.** Each image's `formats` JSON is
+sent to the browser with every client component that receives it: +0.3 to
++13.5 KB gzip per page on desertrock, even on pages with nothing converted. Call
+`getResponsiveImage` in a server component and pass the result down, or select
+`formats` only on the fields you convert.
+
 **Preloading the LCP image.** The preload must come from the same
-`getResponsiveImage` result as the `<img>`: the same media, `sizes` and
-`urlBuilder`. A preload whose srcset or sizes differ from the `<img>` downloads
-the image twice.
+`getResponsiveImage` result as the `<img>`: the same media, `sizes`,
+`urlBuilder` and `maxWidth`. A preload whose srcset or sizes differ from the
+`<img>` downloads the image twice.
+
+On React 19, a server-rendered `<img>` that is not `loading="lazy"` and not
+inside a `<picture>` is preloaded by React itself, with its own `srcSet` and
+`sizes` (verified on the pharmtech pilot). Preload by hand only for an image in
+a `<picture>`, one rendered on the client only, or on React 18.
 
 Pages Router, React 18 (Thuwal):
 
@@ -205,6 +221,27 @@ if (image) {
 
 React leaves `href` off by itself when `imageSrcSet` is set.
 
+**`<picture>` with a mobile source.** Give each `<source>` its own
+`getResponsiveImage` result, and preload each with its `media`, or a phone
+fetches the desktop candidate:
+
+```tsx
+const desktop = getResponsiveImage(hero.Image, { sizes: "100vw" });
+const mobile = getResponsiveImage(hero.MobileImage, { sizes: "100vw" });
+
+if (desktop && mobile) {
+  preload(mobile.src, { as: "image", imageSrcSet: mobile.srcSet, imageSizes: mobile.sizes, media: "(max-width: 768px)" });
+  preload(desktop.src, { as: "image", imageSrcSet: desktop.srcSet, imageSizes: desktop.sizes, media: "(min-width: 769px)" });
+}
+
+<picture>
+  <source media="(max-width: 768px)" srcSet={mobile.srcSet ?? mobile.src} sizes={mobile.sizes} />
+  <img {...desktop} alt={alt} />
+</picture>
+```
+
+On React 18, add `media` to the spread: `<link {...getPreloadProps(mobile)} media="(max-width: 768px)" />`.
+
 ## API reference
 
 ### `getResponsiveImage(input, options?)`
@@ -218,6 +255,7 @@ getResponsiveImage(input: MediaInput, options?: ResponsiveImageOptions): Respons
 | `input` | `MediaInput` | a v5 media object, a v4 relation `{ data: { id, attributes } }`, a v4 entity `{ id, attributes }`, a URL string, `null` or `undefined` |
 | `options.sizes` | `string \| undefined` | the slot's `sizes` attribute; returned exactly as passed |
 | `options.urlBuilder` | `UrlBuilder \| undefined` | replaces every URL when a `srcSet` is emitted |
+| `options.maxWidth` | `number \| undefined` | default `2560`: candidates wider than the narrowest one at least this wide leave the `srcSet`; `Infinity` keeps them all |
 
 Returns `ResponsiveImage`:
 
@@ -239,16 +277,19 @@ Rules, checked in this order:
 | `width` or `height` is not a finite number above 0 (a URL string, an AVIF upload, a video) | `{ src }` | the sampled AVIF and video uploads have no dimensions and no copies |
 | `mime` is `image/svg+xml` or `image/gif`, in any case | `{ src, width, height }` | a GIF's resized copies can lose the animation; an SVG scales on its own. Decided by `mime`, never the URL. A missing `mime` is not skipped |
 | `sizes` missing or blank | `{ src, width, height }` | without `sizes` the browser assumes `100vw`, so an image styled `width: auto` would grow to the viewport; unconverted call sites stay unchanged |
-| fewer than two candidates are kept | `{ src, width, height }` | one candidate is no choice |
+| the only candidate kept is the original | `{ src, width, height }` | one candidate is no choice |
 | otherwise | `{ src, srcSet, sizes, width, height }` | |
 
 How candidates are kept:
 
 - The candidates are the original plus every copy with a non-empty `url` and a
-  `width` above 0, widest first.
+  `width` above 0, widest first. Of two copies with the same width, the lighter
+  comes first where both `size`s are numbers; otherwise the first in `formats`
+  order.
+- A copy as wide as the original **takes the original's place** when it is
+  lighter (both `size`s numbers). `src` stays the original.
 - A copy is kept only when it is **narrower than the last one kept**. That drops
-  a copy as wide as the original, and the second of two copies with the same
-  width (the first in `formats` order wins).
+  any other copy of the same width.
 - A copy is also dropped when it is **at least as heavy as the last one kept**,
   where both `size`s are numbers. A missing or `null` size on either side never
   drops a copy.
@@ -259,6 +300,15 @@ How candidates are kept:
   split on whitespace. `src` is left as is.
 - URLs are otherwise untouched: `/uploads/…` stays relative and `.PNG` stays
   uppercase.
+- **`maxWidth`** (default 2560): every candidate wider than the narrowest one
+  at least `maxWidth` wide is dropped. With a 2560w copy, a 7952 px original
+  leaves the `srcSet`; with Strapi's default copies (1000 px at most) the
+  original is that narrowest candidate and stays.
+- A single kept copy still gets a `srcSet`, e.g. a lighter own-width copy of a
+  small original, or the 2560w copy once `maxWidth` drops the original.
+- Copies are read under any key name, so extra Strapi breakpoints or WebP
+  copies added to `formats` by a plugin are used by their real width, and one
+  `srcSet` may mix formats.
 
 Heavier copies happen with PNGs. ITE's `2_3b1f61fb6f.png` is 1200 px and
 293.29 KB, but its `large` copy is 727.73 KB and `medium` 433.33 KB:
@@ -335,15 +385,21 @@ media types list only the fields read here. Strapi's other fields (`documentId`,
 
 ## Limits
 
-- **Wide slots still load the original.** Strapi's copies fit inside 245×156,
-  500, 750 and 1000 px boxes, so the largest is 1000 px. Any slot needing more
-  than 1000 device pixels gets the original. Extra breakpoints in Strapi's
-  config only apply to new uploads.
+- **With Strapi's default copies, wide slots still load the original.** They
+  fit inside 245×156, 500, 750 and 1000 px boxes, so any slot needing more than
+  1000 device pixels gets the original. On the desertrock pilot (18 pages),
+  390@2x dropped from 88.5 MB to 16.0 MB, but 390@3x and 1440@2x did not change.
+  Extra breakpoints in Strapi's config only apply to new uploads; existing media
+  needs its copies generated server-side.
 - **3× phones may load the original.** A `100vw` image on a 390 px wide 3× phone
   needs about 1170 px, more than the `large` copy. A browser that picks the
-  smallest sufficient candidate (Firefox) then loads the original. Pilots should
-  measure on iPhone Safari too.
-- **No WebP or AVIF conversion.** A copy keeps the original's format.
+  smallest sufficient candidate (Firefox) then loads the original.
+- **Mostly-PNG libraries gain little.** Strapi's PNG copies are often heavier
+  than the original and are dropped. On pharmtech, converted images went from
+  10.2 MB to 7.8 MB at 390@2x. JPEG and WebP gain far more (a 2.4 MB JPEG hero
+  fell to 129 KB). WebP uploads or WebP copies in `formats` fix it.
+- **No WebP or AVIF conversion here.** Strapi's copies keep the original's
+  format; this package only uses what `formats` holds.
 - **`size` must be selected** for the heavier-copy rule. Without it, a PNG copy
   heavier than the original stays in the `srcSet`.
 - **GIF and SVG get no `srcSet`.**
@@ -356,7 +412,7 @@ media types list only the fields read here. Strapi's other fields (`documentId`,
 ## Development
 
 ```bash
-npm test -w image-utils     # vitest — 51 tests
+npm test -w image-utils     # vitest — 60 tests
 npm run build -w image-utils
 ```
 
@@ -365,6 +421,20 @@ amala and philantrophy (v5) and ITE prod and regional. The responses are
 copied verbatim into `src/__fixtures__/` and listed in its README. Every
 expected `srcSet` is written out by hand from the fixture numbers. Synthetic
 fixtures, marked as such, cover what the real data lacks: a GIF, a copy as wide
-as the original, equal widths, spaces in URLs, and a copy lighter than the next
-wider copy but heavier than the last one kept. Each rule was broken by hand and
-turned a test red.
+as the original, equal widths, spaces in URLs, a copy lighter than the next
+wider copy but heavier than the last one kept, and WebP copies up to 2560 px as
+a Strapi plugin would add them. Each rule was broken by hand and turned a test
+red.
+
+## Upgrading to 0.2.0
+
+No API removed. One new option, `maxWidth`. Output changes only for media whose
+`formats` hold copies Strapi's defaults never make, so current CMS data renders
+as in 0.1.0:
+
+| Media | 0.1.0 | 0.2.0 |
+| --- | --- | --- |
+| two copies of the same width | the first in `formats` order (`jsonb` reorders keys, so effectively arbitrary) | the lighter, where both sizes are numbers |
+| a lighter copy as wide as the original | dropped; the original is the widest candidate | takes the original's place in `srcSet`; `src` unchanged |
+| a copy at least 2560 px wide, narrower than the original | the original stays in `srcSet` | the original leaves `srcSet` (`maxWidth: Infinity` restores 0.1.0) |
+| one copy left after those rules | no `srcSet` | a one-candidate `srcSet` |
